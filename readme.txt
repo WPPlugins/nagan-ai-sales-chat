@@ -1,24 +1,24 @@
 === Nagan – AI Sales Assistant & AI Chatbot for WooCommerce ===
 Contributors: mooshshay
-Tags: ai chatbot, chatbot, woocommerce, live chat, customer support
+Tags: ai chatbot, woocommerce chatbot, ecommerce, shopping assistant, lead generation
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI chatbot for WooCommerce and business sites. Recommends products, answers shipping questions and captures leads 24/7. Free plan, no API key.
+AI chatbot and shopping assistant for WooCommerce and ecommerce sites. Recommends products, answers questions, captures leads. Free plan, no API key.
 
 == Description ==
 
-Nagan is an AI chatbot for ecommerce: WooCommerce stores, and business sites that sell a service. It reads the public products and policy pages of your site and then answers your visitors like a good shop assistant: it recommends the right product, shows product cards with a price and an add-to-cart button, answers shipping and returns questions from your own policy pages, and takes the visitor's details when a person is needed.
+Nagan is a multilingual AI chatbot and shopping assistant for ecommerce: WooCommerce stores, and business sites that sell a service. It reads the public products and policy pages of your site and then answers your visitors like a good shop assistant: it recommends the right product, shows product cards with a price and an add-to-cart button, answers shipping and returns questions from your own policy pages, and takes the visitor's details when a person is needed.
 
 There is nothing to build and nothing to train. You do not need an OpenAI account or an API key: the AI is part of the service. You start the free trial from the plugin's settings page with an e-mail address, and about a minute later the chat is live on your site.
 
 = An AI sales assistant for your store =
 
-* Recommends products from your real catalog, with image, price and an add-to-cart button. It does not invent products, prices or stock.
+* Works like a sales agent who knows the whole catalog: it recommends products from your real catalog, with image, price and an add-to-cart button. It does not invent products, prices or stock.
 * Answers follow-up questions from the catalog: which one is cheaper, what is on sale, what is in stock.
 * On a product page it knows which product the visitor is looking at.
 * Answers in the language the visitor writes in. The chat window itself follows the language of your site, in 19 languages, right-to-left ones included (the list is in the FAQ below).
@@ -41,14 +41,15 @@ There is nothing to build and nothing to train. You do not need an OpenAI accoun
 * The catalog is read again about once a day, so new products and price changes reach the chat by themselves.
 * The chat script is loaded asynchronously in the footer and does not block page rendering.
 * A private page shows you the conversations, the leads and the product clicks.
+* The settings page in WordPress shows your plan and how many conversations were used, with an upgrade button. If the free conversations run out, a notice on the Dashboard tells you; it can be dismissed.
 
 = Free plan and prices =
 
-The trial covers 14 days and up to 100 conversations, with no credit card. After the trial the chat keeps working on the free plan, up to 30 conversations a month. The Pro plan of the Nagan service raises the limit to 2,000 conversations a month. Current prices are published at https://www.sound-check.co.il/ai-chatbot/en/
+The trial covers 14 days and up to 100 conversations, with no credit card. After the trial the chat keeps working on the free plan, up to 30 conversations a month. The Pro plan of the Nagan service raises the limit to 2,000 conversations a month. See the [current plans and prices](https://www.sound-check.co.il/ai-chatbot/en/#pricing).
 
 = בעברית =
 
-נגן הוא צ'אט בוט AI לחנויות ווקומרס ולאתרי עסקים. הוא לומד את המוצרים ואת דפי המדיניות של האתר ועונה לגולשים בעברית, 24/7: ממליץ על מוצר, מציג כרטיסי מוצר עם מחיר וכפתור הוספה לסל, עונה על שאלות משלוחים והחזרות ושומר לידים. 14 יום ניסיון חינם, בלי כרטיס אשראי. מחירים לעסקים בישראל: https://www.sound-check.co.il/ai-chatbot/
+נגן הוא צ'אט בוט AI לחנויות ווקומרס ולאתרי עסקים. הוא לומד את המוצרים ואת דפי המדיניות של האתר ועונה לגולשים בעברית, 24/7: ממליץ על מוצר, מציג כרטיסי מוצר עם מחיר וכפתור הוספה לסל, עונה על שאלות משלוחים והחזרות ושומר לידים. 14 יום ניסיון חינם, בלי כרטיס אשראי. [מחירים לעסקים בישראל](https://www.sound-check.co.il/ai-chatbot/).
 
 == External services ==
 
@@ -56,11 +57,11 @@ This plugin relies on the Nagan service, operated by Sound Check (sound-check.co
 
 * When an administrator presses "Start the free trial" and confirms the consent box, the plugin sends the site address, the e-mail address and, if one was entered, the phone number from the form to https://nagan-hub.mooshshay.workers.dev/api/provision. The service then reads the public pages of the site and its public product catalog in order to build the bot, and Sound Check may contact the administrator about the trial.
 * Once a bot is connected, the plugin loads the chat widget script from https://nagan-hub.mooshshay.workers.dev/w.js on the public pages of the site. When a visitor uses the chat, the messages the visitor writes, the address of the page they are on and a random session identifier are sent to the service so that it can answer. Details a visitor chooses to leave in the chat (for example a name and a phone number) are stored so that the site owner can get back to them.
+* Once a bot is connected, the plugin asks https://nagan-hub.mooshshay.workers.dev/api/plan-sync for the plan and the number of conversations used, in order to show them on the settings page and to tell you when the free conversations run out. Only the bot ID is sent. This happens when an administrator opens the settings page, and twice a day in the background.
 
 Nothing is sent before an administrator opens a trial or connects a bot ID.
 
-Terms of service: https://www.sound-check.co.il/ai-chatbot/en/terms/
-Privacy policy: https://www.sound-check.co.il/ai-chatbot/en/privacy/
+[Terms of service](https://www.sound-check.co.il/ai-chatbot/en/terms/) | [Privacy policy](https://www.sound-check.co.il/ai-chatbot/en/privacy/)
 
 == Installation ==
 
@@ -74,11 +75,23 @@ About a minute later the chat appears on the public pages of your site.
 
 = Does it cost money? =
 
-The first 14 days (up to 100 conversations) are free and need no credit card. After that the chat keeps working free of charge, up to 30 conversations a month. A paid monthly plan raises the limit to 2,000 conversations a month. Current prices are published at https://www.sound-check.co.il/ai-chatbot/en/
+The first 14 days (up to 100 conversations) are free and need no credit card. After that the chat keeps working free of charge, up to 30 conversations a month. A paid monthly plan raises the limit to 2,000 conversations a month. See the [current plans and prices](https://www.sound-check.co.il/ai-chatbot/en/#pricing).
 
 = Do I need an OpenAI account or an API key? =
 
 No. The AI is part of the Nagan service. There is no key to paste and no separate bill from an AI provider.
+
+= Which AI answers my visitors? Is it ChatGPT? =
+
+The answers are written by Claude, the AI model made by Anthropic, running inside the Nagan service. It is not ChatGPT, and you need no account with Anthropic or OpenAI.
+
+= What happens when the free conversations are used up? =
+
+The chat is hidden from your visitors until the monthly count starts again, and it comes back by itself. The settings page shows how many conversations were used, and a notice on the Dashboard tells you when they run out. Upgrading to Pro brings the chat back right away.
+
+= Is this a live chat? =
+
+No. It is an AI chatbot that answers by itself. When a visitor asks for a person, it takes a name and a phone number or e-mail for you, or shows a WhatsApp button if your site has a WhatsApp number.
 
 = Which sites does it work with? =
 
@@ -108,10 +121,6 @@ The plugin adds one script, loaded asynchronously in the footer. It does not blo
 
 Every lead is e-mailed to the address you gave when you started the trial, and it is also listed on your private chat page together with the conversation.
 
-= Can a person take over? =
-
-When a visitor asks for a person, the chat takes a name and a phone number or e-mail for you, or shows a WhatsApp button if your site has a WhatsApp number.
-
 = How do I remove the chat? =
 
 Press "Remove the chat from this site" on the settings page, or deactivate the plugin.
@@ -121,9 +130,15 @@ Press "Remove the chat from this site" on the settings page, or deactivate the p
 1. The chat recommends products from the store's own catalog, with image, price and an add-to-cart button.
 2. A follow-up question is answered from the catalog: which product is the cheapest and what is on sale.
 3. The settings page: start the free trial with an e-mail address, or connect an existing bot ID.
-4. After connecting: the chat is live, with a link to your private chat page.
+4. After connecting: your plan, the conversations used and the upgrade button, with a link to your chat page.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: the settings page shows your plan and how many conversations were used, with an upgrade button.
+* New: a notice on the Dashboard and on the Plugins screen when the free conversations are used up and the chat is hidden. It can be dismissed.
+* The terms and privacy links on the settings page now lead to the English pages of the service (the Hebrew pages on a Hebrew site).
+* Readme: links are clickable, and three new answers in the FAQ.
 
 = 1.1.0 =
 * The phone number is now optional when you start the trial, and phone numbers from any country are accepted.
@@ -136,6 +151,9 @@ Press "Remove the chat from this site" on the settings page, or deactivate the p
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+See your plan and the conversations used right on the settings page, and get told when the free conversations run out.
 
 = 1.1.0 =
 The phone number is now optional, the chat window follows the language of your site, and the chat keeps working on a free plan after the trial.
