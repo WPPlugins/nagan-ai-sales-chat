@@ -10,3 +10,4 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'nagan_asc_bot_id' );
+delete_option( 'nagan_asc_hide_notice' );

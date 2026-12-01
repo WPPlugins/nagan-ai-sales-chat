@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Nagan AI Sales Chat
- * Plugin URI:        https://www.sound-check.co.il/ai-chatbot/
- * Description:       An AI sales chat that learns your store's products and answers shoppers in Hebrew, 24/7. Connects your site to the Nagan service (14-day free trial, no credit card).
- * Version:           1.0.0
+ * Plugin Name:       Nagan – AI Sales Assistant & AI Chatbot for WooCommerce
+ * Plugin URI:        https://www.sound-check.co.il/ai-chatbot/en/
+ * Description:       An AI chatbot that learns your WooCommerce products and your site's pages and answers shoppers 24/7, in their own language: product recommendations, shipping and returns answers, lead capture. Connects your site to the Nagan service (free plan, 14-day free trial, no credit card, no API key).
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sound Check
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NAGAN_ASC_VERSION', '1.0.0' );
+define( 'NAGAN_ASC_VERSION', '1.1.0' );
 define( 'NAGAN_ASC_HUB', 'https://nagan-hub.mooshshay.workers.dev' );
 define( 'NAGAN_ASC_OPTION', 'nagan_asc_bot_id' );
 
@@ -110,7 +110,7 @@ function nagan_asc_require_admin() {
 }
 
 /**
- * Open a free trial: send the site address, e-mail and phone to the Nagan service.
+ * Open a free trial: send the site address, the e-mail and, if one was entered, the phone to the Nagan service.
  */
 function nagan_asc_handle_start() {
 	nagan_asc_require_admin();
@@ -120,8 +120,8 @@ function nagan_asc_handle_start() {
 	}
 	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 	$phone = isset( $_POST['phone'] ) ? preg_replace( '/[^0-9+\-]/', '', sanitize_text_field( wp_unslash( $_POST['phone'] ) ) ) : '';
-	if ( ! is_email( $email ) || '' === $phone ) {
-		nagan_asc_back( 'error', __( 'Please enter a valid e-mail address and a mobile phone number.', 'nagan-ai-sales-chat' ) );
+	if ( ! is_email( $email ) ) {
+		nagan_asc_back( 'error', __( 'Please enter a valid e-mail address.', 'nagan-ai-sales-chat' ) );
 	}
 	$response = wp_remote_post(
 		NAGAN_ASC_HUB . '/api/provision',
@@ -196,6 +196,7 @@ function nagan_asc_page() {
 	if ( '' !== $id ) {
 		echo '<p>' . esc_html__( 'The chat is connected and shown to your visitors.', 'nagan-ai-sales-chat' ) . ' <code>' . esc_html( $id ) . '</code></p>';
 		echo '<p><a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( NAGAN_ASC_HUB . '/d/' . $id ) . '">' . esc_html__( 'Open your chat page', 'nagan-ai-sales-chat' ) . '</a></p>';
+		echo '<p>' . esc_html__( 'Is the chat useful for your shop? A short review helps other store owners find it.', 'nagan-ai-sales-chat' ) . ' <a target="_blank" rel="noopener" href="https://wordpress.org/support/plugin/nagan-ai-sales-chat/reviews/#new-post">' . esc_html__( 'Leave a review on WordPress.org', 'nagan-ai-sales-chat' ) . '</a></p>';
 		echo '<form method="post" action="' . esc_url( $post ) . '"><input type="hidden" name="action" value="nagan_asc_disconnect">';
 		wp_nonce_field( 'nagan_asc_disconnect' );
 		submit_button( __( 'Remove the chat from this site', 'nagan-ai-sales-chat' ), 'secondary' );
@@ -203,12 +204,12 @@ function nagan_asc_page() {
 		return;
 	}
 	echo '<h2>' . esc_html__( 'Start a 14-day free trial', 'nagan-ai-sales-chat' ) . '</h2>';
-	echo '<p>' . esc_html__( 'Nagan reads the public products and policy pages of this site and opens an AI sales chat for it within about a minute. No credit card. The trial covers 14 days and up to 100 conversations.', 'nagan-ai-sales-chat' ) . '</p>';
+	echo '<p>' . esc_html__( 'Nagan reads the public products and policy pages of this site and opens an AI sales chat for it within about a minute. No credit card and no API key. The trial covers 14 days and up to 100 conversations. After the trial the chat keeps working free of charge, up to 30 conversations a month.', 'nagan-ai-sales-chat' ) . '</p>';
 	echo '<form method="post" action="' . esc_url( $post ) . '"><input type="hidden" name="action" value="nagan_asc_start">';
 	wp_nonce_field( 'nagan_asc_start' );
 	echo '<table class="form-table" role="presentation"><tr><th scope="row"><label for="nagan-asc-email">' . esc_html__( 'E-mail', 'nagan-ai-sales-chat' ) . '</label></th><td><input type="email" class="regular-text" id="nagan-asc-email" name="email" required value="' . esc_attr( get_option( 'admin_email' ) ) . '"></td></tr>';
-	echo '<tr><th scope="row"><label for="nagan-asc-phone">' . esc_html__( 'Mobile phone', 'nagan-ai-sales-chat' ) . '</label></th><td><input type="tel" class="regular-text" id="nagan-asc-phone" name="phone" required></td></tr></table>';
-	echo '<p><label><input type="checkbox" name="consent" value="1" required> ' . esc_html__( 'I agree that this site address, the e-mail and the phone number above are sent to the Nagan service (operated by Sound Check) to open the trial, and that the chat on my site is served by that service.', 'nagan-ai-sales-chat' ) . '</label></p>';
+	echo '<tr><th scope="row"><label for="nagan-asc-phone">' . esc_html__( 'Phone (optional)', 'nagan-ai-sales-chat' ) . '</label></th><td><input type="tel" class="regular-text" id="nagan-asc-phone" name="phone"></td></tr></table>';
+	echo '<p><label><input type="checkbox" name="consent" value="1" required> ' . esc_html__( 'I agree that this site address, the e-mail and, if entered, the phone number above are sent to the Nagan service (operated by Sound Check) to open the trial, and that the chat on my site is served by that service.', 'nagan-ai-sales-chat' ) . '</label></p>';
 	echo '<p><a target="_blank" rel="noopener" href="https://www.sound-check.co.il/terms/">' . esc_html__( 'Terms of use', 'nagan-ai-sales-chat' ) . '</a> | <a target="_blank" rel="noopener" href="https://www.sound-check.co.il/privacy-policy/">' . esc_html__( 'Privacy policy', 'nagan-ai-sales-chat' ) . '</a></p>';
 	submit_button( __( 'Start the free trial', 'nagan-ai-sales-chat' ) );
 	echo '</form>';
@@ -220,3 +221,50 @@ function nagan_asc_page() {
 	submit_button( __( 'Connect', 'nagan-ai-sales-chat' ), 'secondary' );
 	echo '</form></div>';
 }
+
+/**
+ * Add Support and review links under the plugin on the Plugins screen.
+ *
+ * @param array  $links Existing links.
+ * @param string $file  Plugin file of the row.
+ * @return array
+ */
+function nagan_asc_row_meta( $links, $file ) {
+	if ( plugin_basename( __FILE__ ) !== $file ) {
+		return $links;
+	}
+	$links[] = '<a target="_blank" rel="noopener" href="https://wordpress.org/support/plugin/nagan-ai-sales-chat/">' . esc_html__( 'Support', 'nagan-ai-sales-chat' ) . '</a>';
+	$links[] = '<a target="_blank" rel="noopener" href="https://wordpress.org/support/plugin/nagan-ai-sales-chat/reviews/#new-post">' . esc_html__( 'Leave a review', 'nagan-ai-sales-chat' ) . '</a>';
+	return $links;
+}
+add_filter( 'plugin_row_meta', 'nagan_asc_row_meta', 10, 2 );
+
+/**
+ * On the Plugins screen, remind an administrator that the chat is not connected yet.
+ * Shown only there, only until a bot is connected, and it can be dismissed for good.
+ */
+function nagan_asc_setup_notice() {
+	if ( ! current_user_can( 'manage_options' ) || '' !== nagan_asc_bot_id() || get_option( 'nagan_asc_hide_notice' ) ) {
+		return;
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'plugins' !== $screen->id ) {
+		return;
+	}
+	$start   = admin_url( 'options-general.php?page=nagan-ai-sales-chat' );
+	$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=nagan_asc_dismiss' ), 'nagan_asc_dismiss' );
+	echo '<div class="notice notice-info"><p>' . esc_html__( 'The Nagan AI chat is active but not connected yet. Starting the free trial takes about a minute: no credit card and no API key.', 'nagan-ai-sales-chat' ) . ' <a class="button button-primary" href="' . esc_url( $start ) . '">' . esc_html__( 'Start the free trial', 'nagan-ai-sales-chat' ) . '</a> <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', 'nagan-ai-sales-chat' ) . '</a></p></div>';
+}
+add_action( 'admin_notices', 'nagan_asc_setup_notice' );
+
+/**
+ * Hide the reminder for good.
+ */
+function nagan_asc_handle_dismiss() {
+	nagan_asc_require_admin();
+	check_admin_referer( 'nagan_asc_dismiss' );
+	update_option( 'nagan_asc_hide_notice', 1, false );
+	wp_safe_redirect( admin_url( 'plugins.php' ) );
+	exit;
+}
+add_action( 'admin_post_nagan_asc_dismiss', 'nagan_asc_handle_dismiss' );
