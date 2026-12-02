@@ -4,7 +4,7 @@ Tags: ai chatbot, woocommerce chatbot, ecommerce, shopping assistant, lead gener
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,7 @@ There is nothing to build and nothing to train. You do not need an OpenAI accoun
 = How it works =
 
 * WooCommerce: the product catalog is read from the public WooCommerce Store API, up to 2,000 products. There are no keys to create and nothing else to set up.
+* Works behind bot protection too. If the service cannot read your site from outside (Cloudflare bot protection, a firewall, a security plugin, a closed Store API), the plugin reads the public products and policy pages from inside WordPress and sends them to the service: up to 500 best-selling products, refreshed twice a day.
 * The catalog is read again about once a day, so new products and price changes reach the chat by themselves.
 * The chat script is loaded asynchronously in the footer and does not block page rendering.
 * A private page shows you the conversations, the leads and the product clicks.
@@ -51,11 +52,14 @@ The trial covers 14 days and up to 100 conversations, with no credit card. After
 
 נגן הוא צ'אט בוט AI לחנויות ווקומרס ולאתרי עסקים. הוא לומד את המוצרים ואת דפי המדיניות של האתר ועונה לגולשים בעברית, 24/7: ממליץ על מוצר, מציג כרטיסי מוצר עם מחיר וכפתור הוספה לסל, עונה על שאלות משלוחים והחזרות ושומר לידים. 14 יום ניסיון חינם, בלי כרטיס אשראי. [מחירים לעסקים בישראל](https://www.sound-check.co.il/ai-chatbot/).
 
+נגן עובד כמו עוזר מכירות וירטואלי מבוסס בינה מלאכותית: צ׳אט לאתר (צאט בוט) שנותן שירות לקוחות ומענה אוטומטי מסביב לשעון, ויכול להעביר לוואטסאפ של העסק כשצריך נציג אנושי. בחבילה לעסקים בישראל יש גם בוט וואטסאפ.
+
 == External services ==
 
 This plugin relies on the Nagan service, operated by Sound Check (sound-check.co.il). It cannot work without it.
 
-* When an administrator presses "Start the free trial" and confirms the consent box, the plugin sends the site address, the e-mail address and, if one was entered, the phone number from the form to https://nagan-hub.mooshshay.workers.dev/api/provision. The service then reads the public pages of the site and its public product catalog in order to build the bot, and Sound Check may contact the administrator about the trial.
+* When an administrator presses "Start the free trial" and confirms the consent box, the plugin sends the site address, the e-mail address and, if one was entered, the phone number from the form to https://nagan-hub.mooshshay.workers.dev/api/provision. Together with them it sends a copy of what any visitor can see on the site: the site name, tagline and language, up to 200 published products (name, price, link, image link, categories, short description, SKU, stock) and the text of up to seven public pages such as shipping, returns, terms, about and contact. Drafts, private or password-protected content, hidden products, orders and customers are never sent. The service then reads the public pages of the site and its public product catalog in order to build the bot; the copy is used only when that reading fails, for example behind bot protection. Sound Check may contact the administrator about the trial.
+* For a bot that was built from that copy, the plugin sends a fresh copy (up to 500 products and the same kind of pages) to https://nagan-hub.mooshshay.workers.dev/api/pack, with the bot ID and a key the service issued for this site. This happens twice a day in the background, and when an administrator presses "Send the products now" on the settings page. A bot that the service reads from outside sends nothing here.
 * Once a bot is connected, the plugin loads the chat widget script from https://nagan-hub.mooshshay.workers.dev/w.js on the public pages of the site. When a visitor uses the chat, the messages the visitor writes, the address of the page they are on and a random session identifier are sent to the service so that it can answer. Details a visitor chooses to leave in the chat (for example a name and a phone number) are stored so that the site owner can get back to them.
 * Once a bot is connected, the plugin asks https://nagan-hub.mooshshay.workers.dev/api/plan-sync for the plan and the number of conversations used, in order to show them on the settings page and to tell you when the free conversations run out. Only the bot ID is sent. This happens when an administrator opens the settings page, and twice a day in the background.
 
@@ -95,7 +99,7 @@ No. It is an AI chatbot that answers by itself. When a visitor asks for a person
 
 = Which sites does it work with? =
 
-WooCommerce stores and service sites whose pages are publicly readable. If your site blocks automated reading, allow requests whose user agent contains NaganBot in your firewall or bot protection, and start the trial again.
+WooCommerce stores and service sites. If your site blocks automated reading (Cloudflare bot protection, a firewall, a security plugin), the plugin reads the public products and policy pages from inside WordPress instead, so the chat can still be opened. A site on a local or private address, such as localhost or a .local or .test domain, cannot open a trial: start it from the live site.
 
 = Does it make up products or prices? =
 
@@ -111,7 +115,7 @@ Yes. The chat window carries its own styles and keeps them whatever the theme do
 
 = How many products can it handle? =
 
-Up to 2,000 products per store.
+Up to 2,000 products per store when the service reads the catalog from outside. When the plugin sends the catalog from inside WordPress, the 500 best-selling products.
 
 = Will it slow down my site? =
 
@@ -134,6 +138,12 @@ Press "Remove the chat from this site" on the settings page, or deactivate the p
 
 == Changelog ==
 
+= 1.3.0 =
+* New: the chat can be opened on sites that block automated reading (bot protection, a firewall, a security plugin, a closed Store API). The plugin reads the public products and policy pages from inside WordPress, sends them to the Nagan service and refreshes them twice a day.
+* New: a clear message when the trial is started on a local or private address.
+* The consent text and the External services section say exactly what is sent.
+* For developers: the `nagan_asc_pack` filter changes or trims what is sent.
+
 = 1.2.0 =
 * New: the settings page shows your plan and how many conversations were used, with an upgrade button.
 * New: a notice on the Dashboard and on the Plugins screen when the free conversations are used up and the chat is hidden. It can be dismissed.
@@ -151,6 +161,9 @@ Press "Remove the chat from this site" on the settings page, or deactivate the p
 * First release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+The chat now also opens on sites behind bot protection or a firewall.
 
 = 1.2.0 =
 See your plan and the conversations used right on the settings page, and get told when the free conversations run out.
